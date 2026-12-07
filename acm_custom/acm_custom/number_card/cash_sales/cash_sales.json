@@ -1,0 +1,23 @@
+{
+ "creation": "2025-04-28 17:18:46.030546",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "dynamic_filters_json": "{}",
+ "filters_json": "{\"from_date\":\"2025-03-29\",\"to_date\":\"2025-04-29\",\"company\":\"Moasasa Abullah Ahmed Abdullah Ali Zehrani Al Tijara\"}",
+ "function": "Count",
+ "idx": 45,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Cash Sales",
+ "modified": "2025-04-29 15:33:07.863477",
+ "modified_by": "Administrator",
+ "module": "Acm Custom",
+ "name": "Cash Sales",
+ "owner": "Administrator",
+ "report_field": "grand_total",
+ "report_function": "Sum",
+ "report_name": "Sales Register",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Daily",
+ "type": "Report"
+}

@@ -1,0 +1,35 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2025-05-02 09:38:00.585143",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": "Letter Head ALSAFWA",
+ "letterhead": null,
+ "modified": "2025-05-02 09:58:45.220771",
+ "modified_by": "Administrator",
+ "module": "Acm Custom",
+ "name": "Bank Account Summary",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "GL Entry",
+ "report_name": "Bank Account Summary",
+ "report_script": "import frappe\r\n\r\ndef execute(filters=None):\r\n    columns = [\r\n        {\r\n            \"label\": \"Account\",\r\n            \"fieldname\": \"account\",\r\n            \"fieldtype\": \"Data\",\r\n            \"width\": 200\r\n        },\r\n        {\r\n            \"label\": \"Latest Balance\",\r\n            \"fieldname\": \"balance\",\r\n            \"fieldtype\": \"Currency\",\r\n            \"width\": 150\r\n        }\r\n    ]\r\n\r\n    account = filters.get(\"account\")\r\n    company = filters.get(\"company\")\r\n\r\n    latest_entry = frappe.db.sql(\"\"\"\r\n        SELECT\r\n            account,\r\n            balance\r\n        FROM `tabGL Entry`\r\n        WHERE account = %(account)s AND company = %(company)s\r\n          AND posting_date = CURDATE()\r\n        ORDER BY posting_date DESC, posting_time DESC, name DESC\r\n        LIMIT 1\r\n    \"\"\", {\"account\": account, \"company\": company}, as_dict=True)\r\n\r\n    return columns, latest_entry\r\n\r\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Auditor"
+  }
+ ],
+ "timeout": 0
+}

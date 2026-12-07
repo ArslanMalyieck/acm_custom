@@ -1,0 +1,22 @@
+{
+ "creation": "2025-04-29 15:53:29.992460",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "filters_json": "{\"company\":\"Moasasa Abullah Ahmed Abdullah Ali Zehrani Al Tijara\",\"mode_of_payment\":\"Cash Khamis\",\"pos_profile\":\"Alsafwa Khamis\",\"amount\":0,\"from_date\":\"2025-04-29\",\"to_date\":\"2025-04-29\"}",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "New Card",
+ "modified": "2025-04-29 16:01:30.982660",
+ "modified_by": "Administrator",
+ "module": "Acm Custom",
+ "name": "New Card",
+ "owner": "Administrator",
+ "report_field": "sales",
+ "report_function": "Sum",
+ "report_name": "Test POS 1",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Daily",
+ "type": "Report"
+}

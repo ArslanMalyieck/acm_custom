@@ -1,0 +1,5 @@
+/* Disable click on specific Number Card */
+.widget-number-card:has(.card-title:contains("Cash Jeddah Today")) {
+    pointer-events: none !important;
+    cursor: default !important;
+}

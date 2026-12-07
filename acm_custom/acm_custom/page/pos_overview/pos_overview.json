@@ -1,0 +1,19 @@
+{
+ "content": null,
+ "creation": "2025-04-28 10:50:44.114890",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2025-05-16 13:26:30.167472",
+ "modified_by": "Administrator",
+ "module": "Acm Custom",
+ "name": "pos-overview",
+ "owner": "Administrator",
+ "page_name": "pos-overview",
+ "roles": [],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "POS-overview"
+}
