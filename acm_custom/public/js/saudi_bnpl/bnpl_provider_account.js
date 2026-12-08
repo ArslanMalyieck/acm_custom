@@ -6,7 +6,7 @@ frappe.ui.form.on("BNPL Provider Account", {
                 __("This will clear all settlements for this provider. Draft Journal Entries will be deleted, submitted Journal Entries will be cancelled with their accounting reversal, payment claims will be released, and then the provider account will be deleted. Continue?"),
                 () => {
                     frappe.call({
-                        method: "saudi_bnpl.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement.clear_provider_account",
+                        method: "acm_custom.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement.clear_provider_account",
                         type: "POST",
                         args: {name: frm.doc.name, cancel_journal: 1},
                         freeze: true,

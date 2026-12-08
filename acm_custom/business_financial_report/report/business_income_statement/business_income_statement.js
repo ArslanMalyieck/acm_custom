@@ -48,7 +48,7 @@ frappe.query_reports["Business Income Statement"] = {
 		report.page.__bis_export_added = true;
 
 		var module_path =
-			"business_financial_report.business_financial_report.report.business_income_statement.business_income_statement.";
+			"acm_custom.business_financial_report.report.business_income_statement.business_income_statement.";
 
 		function current_filters() {
 			return report.get_filter_values ? report.get_filter_values() : {};

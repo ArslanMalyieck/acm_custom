@@ -14,7 +14,7 @@ function can_fetch(frm) {
 
 function clear_settlement(frm, cancel_journal) {
     frappe.call({
-        method: "saudi_bnpl.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement.clear_settlement",
+        method: "acm_custom.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement.clear_settlement",
         type: "POST",
         args: {name: frm.doc.name, cancel_journal: cancel_journal ? 1 : 0},
         freeze: true,
@@ -104,7 +104,7 @@ frappe.ui.form.on("BNPL Settlement", {
         if (can_fetch(frm)) {
             frm.add_custom_button(__("Fetch Provider Invoices"), () => {
                 frappe.call({
-                    method: "saudi_bnpl.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement.fetch_provider_invoices",
+                    method: "acm_custom.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement.fetch_provider_invoices",
                     type: "POST",
                     args: {
                         provider_account: frm.doc.provider_account,
@@ -140,7 +140,7 @@ frappe.ui.form.on("BNPL Settlement", {
                 }
                 frappe.confirm(__("Create one draft Journal Entry and atomically claim the selected payment rows? Nothing will be submitted or reconciled."), () => {
                     frappe.call({
-                        method: "saudi_bnpl.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement.create_journal_entry",
+                        method: "acm_custom.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement.create_journal_entry",
                         type: "POST",
                         args: {name: frm.doc.name},
                         freeze: true,

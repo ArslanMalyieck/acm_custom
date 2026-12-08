@@ -62,7 +62,7 @@ frappe.query_reports["Business Financial Report"] = {
 		report.page.__bfr_export_added = true;
 
 		var module_path =
-			"business_financial_report.business_financial_report.report.business_financial_report.business_financial_report.";
+			"acm_custom.business_financial_report.report.business_financial_report.business_financial_report.";
 
 		function current_filters() {
 			return report.get_filter_values ? report.get_filter_values() : {};

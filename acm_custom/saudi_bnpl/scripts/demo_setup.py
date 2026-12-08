@@ -196,7 +196,7 @@ def create_settlement(company: str, provider_config: str, tax_invoice: str, vat_
     pos_profile = _first("POS Profile", {"company": company, "disabled": 0})
     if not pos_profile:
         raise RuntimeError("An enabled POS Profile is required")
-    from saudi_bnpl.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement import fetch_provider_invoices
+    from acm_custom.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement import fetch_provider_invoices
     fetched = fetch_provider_invoices(provider_config, company, pos_profile, today, today)
     invoice = frappe.get_doc("Purchase Invoice", tax_invoice)
     fee = float(invoice.net_total)
@@ -220,7 +220,7 @@ def create_settlement(company: str, provider_config: str, tax_invoice: str, vat_
         "invoices": fetched["rows"],
     })
     stmt.insert()
-    from saudi_bnpl.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement import create_journal_entry
+    from acm_custom.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement import create_journal_entry
     je = create_journal_entry(stmt.name)
     return {"settlement": stmt.name, "journal_entry": je}
 
@@ -326,7 +326,7 @@ def pos_via_provider_scenario(company: str, provider: str = "Tamara", *, clearin
     pi = create_fee_invoice(company, provider, vat_account, bill_suffix="POS001", fee=10.0)
 
     # Fetch the signed provider payment rows; mixed tender means invoice total is not authoritative.
-    from saudi_bnpl.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement import fetch_provider_invoices
+    from acm_custom.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement import fetch_provider_invoices
     fetched = fetch_provider_invoices(provider_account=conf["provider_config"], company=company,
         pos_profile=pos_profile, from_date=_dt.date.today(), to_date=_dt.date.today())
     gross = float(fetched["gross"])
@@ -357,7 +357,7 @@ def pos_via_provider_scenario(company: str, provider: str = "Tamara", *, clearin
         "invoices": fetched["rows"],
     })
     new_stmt.insert()
-    from saudi_bnpl.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement import create_journal_entry as _cje
+    from acm_custom.saudi_bnpl.doctype.bnpl_settlement.bnpl_settlement import create_journal_entry as _cje
     je2 = _cje(new_stmt.name)
     res = {"settlement": new_stmt.name, "journal_entry": je2}
     je_info = probe_journal(res["journal_entry"])  # returns account splits
