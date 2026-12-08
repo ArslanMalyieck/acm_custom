@@ -6,6 +6,7 @@ app_email = "info@metadaftr.com"
 app_license = "mit"
 required_apps = ["frappe", "erpnext", "hrms"]
 
+before_install = "acm_custom.setup.before_install"
 after_install = "acm_custom.setup.after_install"
 after_migrate = ["acm_custom.setup.after_migrate"]
 
