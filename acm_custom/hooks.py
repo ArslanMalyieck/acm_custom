@@ -42,4 +42,5 @@ fixtures = [
 	{"dt": "Print Format"},
 	{"dt": "Custom DocPerm"},
 	{"dt": "Report"},
+	{"dt": "Number Card"},
 ]
