@@ -108,6 +108,21 @@
 				row = rows[rows.length - 1];
 			}
 			showRateHistory(frm, row);
+		}, "top");
+	}
+
+	function addFormButton(frm) {
+		const label = __("Rate History");
+		if (frm.custom_buttons && frm.custom_buttons[label]) return;
+		frm.add_custom_button(label, function () {
+			const grid = frm.fields_dict.items && frm.fields_dict.items.grid;
+			const selected = grid ? grid.get_selected_children() : [];
+			let row = selected[0];
+			if (!row) {
+				const rows = (frm.doc.items || []).filter((item) => item.item_code);
+				row = rows[rows.length - 1];
+			}
+			showRateHistory(frm, row);
 		});
 	}
 
@@ -132,6 +147,7 @@
 		frappe.ui.form.on(doctype, {
 			refresh: function (frm) {
 				addGridButton(frm);
+				addFormButton(frm);
 			},
 		});
 	});
