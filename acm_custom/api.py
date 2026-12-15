@@ -21,6 +21,12 @@ RATE_DOCTYPES = {
 		"time_field": "posting_time",
 		"party_field": "customer",
 	},
+	"POS Invoice": {
+		"item_doctype": "POS Invoice Item",
+		"date_field": "posting_date",
+		"time_field": "posting_time",
+		"party_field": "customer",
+	},
 	"Purchase Invoice": {
 		"item_doctype": "Purchase Invoice Item",
 		"date_field": "posting_date",

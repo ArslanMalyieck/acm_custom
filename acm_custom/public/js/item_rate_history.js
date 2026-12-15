@@ -3,6 +3,7 @@
 		"Quotation",
 		"Delivery Note",
 		"Sales Invoice",
+		"POS Invoice",
 		"Purchase Invoice",
 		"Purchase Receipt",
 	];
@@ -10,6 +11,7 @@
 		"Quotation Item",
 		"Delivery Note Item",
 		"Sales Invoice Item",
+		"POS Invoice Item",
 		"Purchase Invoice Item",
 		"Purchase Receipt Item",
 	];
