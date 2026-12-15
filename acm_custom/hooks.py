@@ -13,6 +13,7 @@ after_migrate = ["acm_custom.setup.after_migrate"]
 app_include_js = [
 	"/assets/acm_custom/js/ar_pdf_export/branded_button.js",
 	"/assets/acm_custom/js/acm_custom_core.js",
+	"/assets/acm_custom/js/item_rate_history.js",
 ]
 
 doctype_js = {
