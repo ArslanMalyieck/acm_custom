@@ -30,11 +30,13 @@ scheduler_events = {
 	]
 }
 
-override_doctype_class = {
-	"POS Invoice": "acm_custom.overrides.classes.POSInvoice",
-	"Sales Invoice": "acm_custom.overrides.classes.SalesInvoice",
-	"Stock Reconciliation": "acm_custom.overrides.classes.StockReconciliation",
-}
+_frappe_version = str(getattr(__import__("frappe"), "__version__", ""))
+if _frappe_version.startswith("15"):
+	override_doctype_class = {
+		"POS Invoice": "acm_custom.overrides.classes.POSInvoice",
+		"Sales Invoice": "acm_custom.overrides.classes.SalesInvoice",
+		"Stock Reconciliation": "acm_custom.overrides.classes.StockReconciliation",
+	}
 
 fixtures = [
 	{"dt": "Custom Field"},
