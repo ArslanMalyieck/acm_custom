@@ -11,7 +11,7 @@ from frappe.model.mapper import get_mapped_doc
 from erpnext.controllers.accounts_controller import get_taxes_and_charges, merge_taxes
 from frappe.contacts.doctype.address.address import get_company_address
 from frappe.model.utils import get_fetch_values
-from erpnext.stock.doctype.serial_no.serial_no import get_delivery_note_serial_no
+from acm_custom.overrides.compat import get_delivery_note_serial_no
 
 from erpnext import get_region
 import frappe
